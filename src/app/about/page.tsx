@@ -32,12 +32,12 @@ export default function AboutPage() {
       <div className="container mx-auto px-4 py-16 sm:py-24">
         <div className="mx-auto max-w-4xl text-center">
           <h1 className="font-headline text-5xl font-extrabold tracking-tight md:text-6xl">
-            نصنع مستقبل الذكاء
+            نصنع مستقبل التكنولوجيا
           </h1>
           <p className="mt-6 text-lg text-foreground/80 md:text-xl">
-            في Aman AI Solutions، نحن ملتزمون بدفع حدود ما هو ممكن. مهمتنا هي
-            جعل تقنيات الذكاء الاصطناعي المتقدمة متاحة ومفيدة للجميع، مما
-            يساعد على حل المشكلات المعقدة وخلق فرص جديدة للنمو والابتكار.
+            في AI Aman، نحن مطورون للحلول التقنية لِنَكون سبّاقين في عالم
+            التكنولوجيا. مهمتنا هي دمج أحدث التقنيات، بما في ذلك حلول الذكاء
+            الاصطناعي من شركاء عالميين، لخدمة عملائنا في سوريا وحول العالم.
           </p>
         </div>
       </div>
@@ -64,7 +64,7 @@ export default function AboutPage() {
                   مهمتنا
                 </dt>
                 <dd className="inline text-foreground/70">
-                  : تمكين الشركات والأفراد من خلال حلول ذكاء اصطناعي قوية وبديهية.
+                  : تمكين الشركات والأفراد من خلال حلول تقنية قوية وبديهية.
                 </dd>
               </div>
               <div className="relative pl-9">
@@ -73,8 +73,8 @@ export default function AboutPage() {
                   رؤيتنا
                 </dt>
                 <dd className="inline text-foreground/70">
-                  : أن نكون روادًا في تكامل الذكاء الاصطناعي في الحياة اليومية،
-                  مما يجعلها أكثر كفاءة وإبداعًا.
+                  : أن نكون روادًا في دمج أحدث الحلول التكنولوجية في الحياة
+                  اليومية، لجعلها أكثر كفاءة وإبداعًا.
                 </dd>
               </div>
               <div className="relative pl-9">
@@ -83,8 +83,8 @@ export default function AboutPage() {
                   نهجنا
                 </dt>
                 <dd className="inline text-foreground/70">
-                  : الجمع بين البحث المتطور والتصميم الذي يركز على الإنسان
-                  لإنشاء حلول ليست فقط ذكية ولكنها أيضًا سهلة الاستخدام.
+                  : الجمع بين الحلول المبتكرة والتصميم الذي يركز على الإنسان
+                  لإنشاء خدمات ليست فقط ذكية ولكنها أيضًا سهلة الاستخدام.
                 </dd>
               </div>
             </dl>

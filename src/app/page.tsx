@@ -4,8 +4,44 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { ChatMockup } from '@/components/chat-mockup';
+import {
+  Wallet,
+  Landmark,
+  Stethoscope,
+  Scale,
+  Store,
+  ArrowLeft,
+} from 'lucide-react';
 
 const aiTechImage = PlaceHolderImages.find(p => p.id === 'ai-technology');
+const futureProjects = [
+  {
+    name: 'Aman Wallet Crypto',
+    description: 'محفظة رقمية آمنة لتداول وإدارة العملات المشفرة بسهولة.',
+    icon: Wallet,
+  },
+  {
+    name: 'Aman Wallet Pay',
+    description: 'نظام دفع إلكتروني متكامل يسهل عمليات الشراء والتحويلات المالية.',
+    icon: Landmark,
+  },
+  {
+    name: 'Dr. Aman',
+    description: 'منصة طبية تقدم استشارات وخدمات صحية عن بعد باستخدام أحدث التقنيات.',
+    icon: Stethoscope,
+  },
+  {
+    name: 'Aman Lawyer',
+    description: 'مساعد قانوني ذكي يقدم استشارات ومعلومات قانونية موثوقة.',
+    icon: Scale,
+  },
+  {
+    name: 'Aman Store',
+    description: 'منصة تجارة إلكترونية ذكية توفر تجربة تسوق فريدة وشخصية.',
+    icon: Store,
+  },
+];
 
 export default function Home() {
   useEffect(() => {
@@ -28,7 +64,6 @@ export default function Home() {
       observer.observe(element);
     });
 
-    // Trigger animations for elements already in view on load
     const timeoutId = setTimeout(() => {
       document.querySelectorAll('.fade-in').forEach(element => {
         const rect = element.getBoundingClientRect();
@@ -74,16 +109,17 @@ export default function Home() {
       <section className="relative pt-40 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-gradient-subtle min-h-screen flex items-center">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center fade-in">
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
-            نعيد صياغة المستقبل <br />
-            بواسطة <span className="text-gradient">الذكاء الاصطناعي</span>
+            نصنع مستقبل التكنولوجيا <br />
+            في <span className="text-gradient">سوريا والعالم</span>
           </h1>
-          <p className="mt-4 max-w-2xl mx-auto text-xl text-gray-400 mb-10 leading-relaxed">
-            في AI Aman، نهتم بتطوير وتقديم الحلول التقنية المتقدمة وتطبيقات الذكاء الاصطناعي، لندمجها بسلاسة في كافة مناحي حياتك العملية واليومية.
+          <p className="mt-4 max-w-3xl mx-auto text-xl text-gray-400 mb-10 leading-relaxed">
+            نحن مطورون للحلول التقنية، ونسعى لنكون سبّاقين في عالم
+            التكنولوجيا من خلال دمج أحدث الابتكارات لخدمة مجتمعنا.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <a href="https://chat.ai-aman.online" target="_blank" rel="noopener noreferrer" className="bg-white text-black px-8 py-4 rounded-full text-lg font-bold hover:bg-gray-200 transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(255,255,255,0.3)] flex items-center justify-center gap-2">
               الدردشة مع Chat Aman AI
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+              <ArrowLeft className="w-5 h-5" />
             </a>
             <Link href="#about" className="border border-gray-600 text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center">
               اكتشف رؤيتنا
@@ -97,20 +133,25 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center fade-in">
             <div>
               <h2 className="text-sm font-bold tracking-widest text-primary uppercase mb-3">من نحن</h2>
-              <h3 className="text-3xl md:text-4xl font-bold mb-6">ابتكار بلا حدود، ذكاء يخدم الإنسان.</h3>
+              <h3 className="text-3xl md:text-4xl font-bold mb-6">ابتكار بلا حدود، لغدٍ أفضل.</h3>
               <p className="text-gray-400 text-lg leading-relaxed mb-6">
-                نحن في <strong>AI Aman</strong> لا نكتفي بمواكبة التكنولوجيا، بل نصنعها. نحن مؤسسة متخصصة في ابتكار الحلول التقنية المعتمدة بشكل كامل على خوارزميات الذكاء الاصطناعي التوليدي والتحليلي.
+                في <strong>AI Aman</strong>، نحن لا نكتفي بمواكبة التكنولوجيا،
+                بل نسعى لتطويعها وتطويرها. نحن مؤسسة متخصصة في ابتكار الحلول
+                التقنية عبر دمج أحدث التقنيات العالمية من شركاء موثوقين.
               </p>
               <p className="text-gray-400 text-lg leading-relaxed mb-8">
-                رؤيتنا تتلخص في إدخال تقنيات الذكاء الاصطناعي في كافة مناحي الحياة العملية، سواء للشركات أو الأفراد، بهدف تسهيل المهام، أتمتة العمليات المعقدة، ورفع مستوى الإنتاجية إلى أقصى حد ممكن.
+                رؤيتنا تتلخص في إدخال الحلول التكنولوجية المتطورة في كافة
+                مناحي الحياة العملية، سواء للشركات أو الأفراد في سوريا
+                والعالم، بهدف تسهيل المهام، أتمتة العمليات المعقدة، ورفع مستوى
+                الإنتاجية.
               </p>
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center">
                   <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                 </div>
                 <div>
-                  <h4 className="font-bold text-white">سرعة ودقة فائقة</h4>
-                  <p className="text-sm text-gray-500">حلولنا مصممة لمعالجة البيانات بلمح البصر.</p>
+                  <h4 className="font-bold text-white">حلول مبتكرة وسريعة</h4>
+                  <p className="text-sm text-gray-500">نصمم حلولنا لمعالجة التحديات بلمح البصر.</p>
                 </div>
               </div>
             </div>
@@ -137,7 +178,7 @@ export default function Home() {
                 <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
               </div>
               <h3 className="text-xl font-bold mb-3 text-white">تطوير التطبيقات الذكية</h3>
-              <p className="text-gray-400 leading-relaxed">برمجة وتصميم تطبيقات تعتمد على تعلم الآلة لتوفير تجربة مستخدم استثنائية وذكية.</p>
+              <p className="text-gray-400 leading-relaxed">برمجة وتصميم تطبيقات تعتمد على أحدث التقنيات لتوفير تجربة مستخدم استثنائية وذكية.</p>
             </div>
             <div className="feature-card bg-card p-8 rounded-2xl">
               <div className="w-14 h-14 bg-gray-900 rounded-xl flex items-center justify-center mb-6 border border-gray-800">
@@ -171,31 +212,29 @@ export default function Home() {
             <p className="text-xl text-gray-400 max-w-3xl mx-auto mb-10 leading-relaxed">
               مساعدك الذكي الشخصي. نموذج لغوي متطور صُمم ليفهمك، يساعدك في كتابة المحتوى، برمجة الأكواد، الإجابة عن أعقد الأسئلة، وإنجاز مهامك اليومية بكفاءة لم يسبق لها مثيل.
             </p>
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-              <a href="https://chat.ai-aman.online" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto bg-white text-black px-10 py-5 rounded-full text-xl font-bold hover:bg-gray-200 transition-all flex items-center justify-center gap-3 group">
-                ابدأ المحادثة مجاناً
-                <svg className="w-6 h-6 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"></path></svg>
-              </a>
-            </div>
-
-            <div className="mt-16 mx-auto max-w-4xl bg-[#111] rounded-t-2xl border-t border-x border-gray-700 h-64 overflow-hidden relative shadow-2xl">
-              <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-800 bg-[#0a0a0a]">
-                <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                <div className="mx-auto text-xs text-gray-500 font-mono">chat.ai-aman.online</div>
-              </div>
-              <div className="p-6 text-left">
-                <div className="flex gap-4 items-start mb-6">
-                  <div className="w-8 h-8 rounded bg-gray-700 flex-shrink-0"></div>
-                  <div className="bg-gray-800 rounded-2xl rounded-tl-none px-4 py-2 text-gray-300 w-3/4">مرحباً، كيف يمكنني مساعدتك في تطوير أعمالك اليوم؟</div>
+            <a href="https://chat.ai-aman.online" target="_blank" rel="noopener noreferrer" className="inline-block">
+              <ChatMockup />
+            </a>
+          </div>
+        </div>
+      </section>
+      
+      <section id="future-projects" className="py-24 bg-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">مشاريعنا المستقبلية</h2>
+            <p className="text-gray-400 text-lg">نحن نعمل باستمرار على تطوير حلول مبتكرة لتلبية احتياجات المستقبل.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {futureProjects.map((project) => (
+              <div key={project.name} className="feature-card bg-card p-8 rounded-2xl text-center">
+                <div className="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center mb-6 border border-gray-800 mx-auto">
+                  <project.icon className="w-8 h-8 text-primary" />
                 </div>
-                <div className="flex gap-4 items-start flex-row-reverse mb-6">
-                  <div className="w-8 h-8 rounded bg-primary flex-shrink-0"></div>
-                  <div className="bg-primary/20 border border-primary/30 rounded-2xl rounded-tr-none px-4 py-2 text-white w-2/4">أحتاج مساعدة في أتمتة مهامي.</div>
-                </div>
+                <h3 className="text-xl font-bold mb-3 text-white">{project.name}</h3>
+                <p className="text-gray-400 leading-relaxed">{project.description}</p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>

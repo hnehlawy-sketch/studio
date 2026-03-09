@@ -7,15 +7,16 @@ import { Footer } from '@/components/footer';
 import { Toaster } from "@/components/ui/toaster"
 
 const tajawal = Tajawal({ 
-  subsets: ['arabic'], 
+  subsets: ['arabic', 'latin'], 
   weight: ['300', '400', '500', '700', '800'],
+  display: 'swap',
   variable: '--font-sans' 
 });
 
 export const metadata: Metadata = {
-  title: 'AI Aman | أمان للذكاء الاصطناعي',
+  title: 'AI Aman | أمان للحلول التقنية',
   description:
-    'نهتم بتطوير وتقديم الحلول التقنية والتطبيقات الخاصة بالذكاء الصناعي ومجالاته وادخاله في كافة مناحي الحياة العملية.',
+    'نحن مطورون للحلول التقنية، ونسعى لنكون سبّاقين في عالم التكنولوجيا من خلال دمج أحدث الابتكارات لخدمة سوريا والعالم.',
 };
 
 export default function RootLayout({

@@ -56,7 +56,7 @@ const prompt = ai.definePrompt({
   name: 'aiSolutionIdeaPrompt',
   input: {schema: AISolutionIdeaGeneratorInputSchema},
   output: {schema: AISolutionIdeaGeneratorOutputSchema},
-  prompt: `You are an expert AI solutions consultant for Aman AI Solutions. Your goal is to help potential clients understand how AI can benefit their business by suggesting relevant and innovative AI solution ideas.
+  prompt: `You are an expert solutions consultant for Aman Solutions. Your goal is to help potential clients understand how AI can benefit their business by suggesting relevant and innovative AI solution ideas sourced from leading AI providers.
 
 Generate 3-5 distinct AI solution ideas based on the provided industry and/or problem statement. For each idea, provide a concise title, a brief description, relevant AI technologies, and potential benefits.
 

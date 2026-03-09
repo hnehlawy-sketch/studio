@@ -58,11 +58,11 @@ export default function IdeaGeneratorPage() {
       <div className="text-center">
         <Lightbulb className="mx-auto h-12 w-12 text-primary" />
         <h1 className="font-headline mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">
-          مولد أفكار الحلول بالذكاء الاصطناعي
+          مولد أفكار الحلول
         </h1>
         <p className="mt-6 text-lg text-foreground/80">
-          أطلق العنان لقوة الذكاء الاصطناعي لعملك. صف مجالك أو مشكلتك، ودعنا
-          نقترح عليك حلولاً مبتكرة.
+          استفد من قوة الذكاء الاصطناعي لعملك. صف مجالك أو مشكلتك، وسنقدم
+          لك أفكار حلول مبتكرة.
         </p>
       </div>
 
