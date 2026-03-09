@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { AmanAILogo } from '@/components/icons';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { Menu, Bot } from 'lucide-react';
+import { Menu, ExternalLink } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -15,10 +15,9 @@ import {
 import React from 'react';
 
 const navLinks = [
-  { href: '/', label: 'الرئيسية' },
-  { href: '/about', label: 'من نحن' },
-  { href: '/idea-generator', label: 'مولد الأفكار' },
-  { href: '/contact', label: 'تواصل معنا' },
+  { href: '/#about', label: 'من نحن' },
+  { href: '/#solutions', label: 'حلولنا التقنية' },
+  { href: '/#products', label: 'منتجاتنا' },
 ];
 
 export function Header() {
@@ -26,88 +25,73 @@ export function Header() {
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="fixed top-0 z-50 w-full bg-black/70 backdrop-blur-lg border-b border-white/10 transition-all duration-300">
       <div className="container flex h-20 items-center">
         <div className="mr-auto flex items-center">
-          <Link href="/" className="mr-6 flex items-center space-x-2">
+          <Link href="/" className="mr-6 flex items-center space-x-2 rtl:space-x-reverse">
             <AmanAILogo className="h-8 w-8 text-primary" />
-            <span className="hidden font-bold sm:inline-block">
-              Aman AI Solutions
+            <span className="hidden font-bold text-2xl tracking-wider sm:inline-block">
+              AI <span className="font-light text-white">Aman</span>
             </span>
           </Link>
         </div>
-        <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
+        <nav className="hidden items-center space-x-8 rtl:space-x-reverse md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={cn(
-                'transition-colors hover:text-primary',
-                pathname === link.href ? 'text-primary' : 'text-foreground/60'
-              )}
+              className='text-gray-300 hover:text-white transition-colors text-sm font-medium'
             >
               {link.label}
             </Link>
           ))}
         </nav>
-        <div className="flex flex-1 items-center justify-end space-x-2">
-          <Button asChild className="hidden sm:inline-flex">
+        <div className="flex flex-1 items-center justify-end space-x-2 rtl:space-x-reverse">
+          <Button asChild className="hidden sm:inline-flex bg-white text-black hover:bg-gray-200">
             <a
               href="https://chat.ai-aman.online"
               target="_blank"
               rel="noopener noreferrer"
+              className='font-bold'
             >
-              <Bot className="ml-2 h-4 w-4" />
-              جرّب Chat Aman AI
+              <span>جرب Chat Aman</span>
+              <ExternalLink className="mr-2 h-4 w-4" />
             </a>
           </Button>
 
-          {/* Mobile Menu */}
           <div className="md:hidden">
             <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Menu className="h-5 w-5" />
+                <Button variant="ghost" size="icon" className="text-gray-300 hover:text-white">
+                  <Menu className="h-6 w-6" />
                   <span className="sr-only">Open Menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right">
+              <SheetContent side="right" className="bg-background border-l border-gray-800">
                 <SheetHeader>
                   <Link
                     href="/"
-                    className="flex items-center space-x-2"
+                    className="flex items-center space-x-2 rtl:space-x-reverse"
                     onClick={() => setIsSheetOpen(false)}
                   >
                     <AmanAILogo className="h-8 w-8 text-primary" />
-                    <span className="font-bold">Aman AI Solutions</span>
+                    <span className="font-bold text-2xl">AI <span className="font-light text-white">Aman</span></span>
                   </Link>
                 </SheetHeader>
-                <div className="mt-8 flex flex-col space-y-4">
+                <div className="mt-8 flex flex-col space-y-2">
                   {navLinks.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
                       onClick={() => setIsSheetOpen(false)}
-                      className={cn(
-                        'text-lg transition-colors hover:text-primary',
-                        pathname === link.href
-                          ? 'text-primary'
-                          : 'text-foreground/80'
-                      )}
+                      className="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md"
                     >
                       {link.label}
                     </Link>
                   ))}
-                  <Button asChild className="mt-4">
-                    <a
-                      href="https://chat.ai-aman.online"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Bot className="ml-2 h-4 w-4" />
-                      جرّب Chat Aman AI
-                    </a>
-                  </Button>
+                  <a href="https://chat.ai-aman.online" target="_blank" rel="noopener noreferrer" className="block px-3 py-2 text-base font-bold text-primary hover:text-white hover:bg-gray-800 rounded-md">
+                    جرب Chat Aman AI
+                  </a>
                 </div>
               </SheetContent>
             </Sheet>

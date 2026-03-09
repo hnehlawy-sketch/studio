@@ -1,17 +1,21 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Tajawal } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { Toaster } from "@/components/ui/toaster"
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-body' });
+const tajawal = Tajawal({ 
+  subsets: ['arabic'], 
+  weight: ['300', '400', '500', '700', '800'],
+  variable: '--font-sans' 
+});
 
 export const metadata: Metadata = {
-  title: 'Aman AI Solutions',
+  title: 'AI Aman | أمان للذكاء الاصطناعي',
   description:
-    'Developing and providing technical solutions and applications for artificial intelligence.',
+    'نهتم بتطوير وتقديم الحلول التقنية والتطبيقات الخاصة بالذكاء الصناعي ومجالاته وادخاله في كافة مناحي الحياة العملية.',
 };
 
 export default function RootLayout({
@@ -20,11 +24,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="ar" dir="rtl" className="dark">
       <body
         className={cn(
-          'min-h-screen bg-background font-body antialiased',
-          inter.variable
+          'min-h-screen bg-background font-sans antialiased selection:bg-primary selection:text-white',
+          tajawal.variable
         )}
       >
         <div className="relative flex min-h-dvh flex-col bg-background">

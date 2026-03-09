@@ -25,10 +25,10 @@
       "imageHint": "professional portrait"
     },
     {
-      "id": "chat-aman-ai-showcase",
-      "description": "Showcase image for the Chat Aman AI application",
-      "imageUrl": "https://picsum.photos/seed/chat-aman/600/450",
-      "imageHint": "chatbot interface"
+      "id": "ai-technology",
+      "description": "Abstract AI technology graphic",
+      "imageUrl": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1000&q=80",
+      "imageHint": "AI technology"
     }
   ]
 }
