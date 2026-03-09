@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Mail, MapPin } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 const contactFormSchema = z.object({
   name: z.string().min(2, { message: 'يجب أن يكون الاسم حرفين على الأقل.' }),
@@ -64,7 +64,7 @@ export default function ContactPage() {
           <div className="space-y-6">
             <div className="flex items-start gap-4">
               <div className="mt-1 flex-shrink-0">
-                <MapPin className="h-6 w-6 text-primary" />
+                <CheckCircle2 className="h-6 w-6 text-primary" />
               </div>
               <div>
                 <h3 className="text-lg font-semibold">العنوان</h3>
@@ -73,7 +73,7 @@ export default function ContactPage() {
             </div>
             <div className="flex items-start gap-4">
               <div className="mt-1 flex-shrink-0">
-                <Mail className="h-6 w-6 text-primary" />
+                <CheckCircle2 className="h-6 w-6 text-primary" />
               </div>
               <div>
                 <h3 className="text-lg font-semibold">للأسئلة والملاحظات</h3>
