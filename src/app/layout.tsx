@@ -25,10 +25,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl" className="dark">
+    <html lang="ar" dir="rtl">
       <body
         className={cn(
-          'min-h-screen bg-background font-sans antialiased selection:bg-primary selection:text-white',
+          'min-h-screen bg-background font-sans antialiased selection:bg-primary selection:text-primary-foreground',
           tajawal.variable
         )}
       >
