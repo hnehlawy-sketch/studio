@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "team-member-1",
+      "description": "Placeholder for team member 1",
+      "imageUrl": "https://picsum.photos/seed/101/400/400",
+      "imageHint": "professional portrait"
+    },
+    {
+      "id": "team-member-2",
+      "description": "Placeholder for team member 2",
+      "imageUrl": "https://picsum.photos/seed/102/400/400",
+      "imageHint": "professional portrait"
+    },
+    {
+      "id": "team-member-3",
+      "description": "Placeholder for team member 3",
+      "imageUrl": "https://picsum.photos/seed/103/400/400",
+      "imageHint": "professional portrait"
+    },
+    {
+      "id": "team-member-4",
+      "description": "Placeholder for team member 4",
+      "imageUrl": "https://picsum.photos/seed/104/400/400",
+      "imageHint": "professional portrait"
+    },
+    {
+      "id": "chat-aman-ai-showcase",
+      "description": "Showcase image for the Chat Aman AI application",
+      "imageUrl": "https://picsum.photos/seed/chat-aman/600/450",
+      "imageHint": "chatbot interface"
+    }
+  ]
 }
