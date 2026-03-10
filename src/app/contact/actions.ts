@@ -18,7 +18,7 @@ export async function submitContactForm(formData: FormData) {
     await resend.emails.send({
       // هام: يجب تغيير هذا البريد إلى نطاق قمت بتثبيته في Resend
       from: 'Aman Contact Form <onboarding@resend.dev>',
-      to: 'info@ai-aman.online',
+      to: 'h.nehlawy@gmail.com',
       subject: `رسالة جديدة من ${name}`,
       reply_to: email,
       html: `
