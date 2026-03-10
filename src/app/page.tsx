@@ -108,7 +108,7 @@ export default function Home() {
       `}</style>
       <section className="relative pt-40 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-gradient-subtle min-h-screen flex items-center">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center fade-in">
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 flex flex-col items-center gap-2">
+          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight mb-6 flex flex-col items-center gap-2">
             <span>نصنع مستقبل التكنولوجيا</span>
             <span className="text-gradient">في سوريا والعالم</span>
           </h1>
@@ -241,3 +241,5 @@ export default function Home() {
     </>
   );
 }
+
+    
