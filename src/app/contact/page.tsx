@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -16,7 +17,8 @@ import {
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Loader2 } from 'lucide-react';
+import { submitContactForm } from './actions';
 
 const contactFormSchema = z.object({
   name: z.string().min(2, { message: 'يجب أن يكون الاسم حرفين على الأقل.' }),
@@ -28,6 +30,7 @@ type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 export default function ContactPage() {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
@@ -37,13 +40,34 @@ export default function ContactPage() {
     },
   });
 
-  function onSubmit(data: ContactFormValues) {
-    console.log(data);
-    toast({
-      title: 'تم إرسال الرسالة!',
-      description: 'شكرًا لتواصلك معنا. سنرد عليك في أقرب وقت ممكن.',
-    });
-    form.reset();
+  async function onSubmit(data: ContactFormValues) {
+    setIsSubmitting(true);
+    const formData = new FormData();
+    formData.append('name', data.name);
+    formData.append('email', data.email);
+    formData.append('message', data.message);
+
+    try {
+      const result = await submitContactForm(formData);
+
+      if (result.success) {
+        toast({
+          title: 'تم إرسال الرسالة!',
+          description: 'شكرًا لتواصلك معنا. سنرد عليك في أقرب وقت ممكن.',
+        });
+        form.reset();
+      } else {
+        throw new Error('فشل إرسال الرسالة');
+      }
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'حدث خطأ',
+        description: 'لم نتمكن من إرسال رسالتك. يرجى المحاولة مرة أخرى.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -96,7 +120,11 @@ export default function ContactPage() {
                     <FormItem>
                       <FormLabel>الاسم الكامل</FormLabel>
                       <FormControl>
-                        <Input placeholder="اسمك" {...field} />
+                        <Input
+                          placeholder="اسمك"
+                          {...field}
+                          disabled={isSubmitting}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -113,6 +141,7 @@ export default function ContactPage() {
                           type="email"
                           placeholder="your.email@example.com"
                           {...field}
+                          disabled={isSubmitting}
                         />
                       </FormControl>
                       <FormMessage />
@@ -130,14 +159,26 @@ export default function ContactPage() {
                           placeholder="كيف يمكننا مساعدتك؟"
                           className="min-h-[120px]"
                           {...field}
+                          disabled={isSubmitting}
                         />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full">
-                  إرسال الرسالة
+                <Button
+                  type="submit"
+                  className="w-full"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="ml-2 h-4 w-4 animate-spin" />
+                      جاري الإرسال...
+                    </>
+                  ) : (
+                    'إرسال الرسالة'
+                  )}
                 </Button>
               </form>
             </Form>
