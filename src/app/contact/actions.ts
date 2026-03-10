@@ -1,26 +1,39 @@
 'use server';
 
-// This is a server action. It runs on the server, not in the browser.
+import { Resend } from 'resend';
+
 export async function submitContactForm(formData: FormData) {
-  const name = formData.get('name');
-  const email = formData.get('email');
-  const message = formData.get('message');
+  const name = formData.get('name') as string;
+  const email = formData.get('email') as string;
+  const message = formData.get('message') as string;
 
-  // --- Placeholder for Email Sending Logic ---
-  // To send an email, you need to use an email service provider.
-  // This requires secret credentials that cannot be stored in the frontend code.
-  //
-  // A developer can integrate a service like Nodemailer, SendGrid, or Resend here.
-  // For now, we will log the form data to the server console to show it's working.
-
-  console.log('=== New Contact Form Submission ===');
-  console.log(`Name: ${name}`);
-  console.log(`Email: ${email}`);
-  console.log(`Message: ${message}`);
-  console.log('=================================');
+  if (!process.env.RESEND_API_KEY) {
+    console.error('RESEND_API_KEY is not set');
+    return { success: false, error: 'The server is not configured to send emails.' };
+  }
   
-  // In a real application, you would return success or failure
-  // based on the result of the email sending operation.
-  // We will simulate success.
-  return { success: true };
+  const resend = new Resend(process.env.RESEND_API_KEY);
+
+  try {
+    await resend.emails.send({
+      // هام: يجب تغيير هذا البريد إلى نطاق قمت بتثبيته في Resend
+      from: 'Aman Contact Form <onboarding@resend.dev>',
+      to: 'info@ai-aman.online',
+      subject: `رسالة جديدة من ${name}`,
+      reply_to: email,
+      html: `
+        <h1>رسالة جديدة من نموذج التواصل</h1>
+        <p><strong>الاسم:</strong> ${name}</p>
+        <p><strong>البريد الإلكتروني:</strong> ${email}</p>
+        <hr>
+        <p><strong>الرسالة:</strong></p>
+        <p>${message}</p>
+      `
+    });
+
+    return { success: true };
+  } catch (error) {
+    console.error('Error sending email with Resend:', error);
+    return { success: false, error: 'حدث خطأ أثناء محاولة إرسال الرسالة.' };
+  }
 }

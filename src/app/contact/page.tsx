@@ -47,27 +47,23 @@ export default function ContactPage() {
     formData.append('email', data.email);
     formData.append('message', data.message);
 
-    try {
-      const result = await submitContactForm(formData);
+    const result = await submitContactForm(formData);
 
-      if (result.success) {
-        toast({
-          title: 'تم إرسال الرسالة!',
-          description: 'شكرًا لتواصلك معنا. سنرد عليك في أقرب وقت ممكن.',
-        });
-        form.reset();
-      } else {
-        throw new Error('فشل إرسال الرسالة');
-      }
-    } catch (error) {
+    if (result.success) {
+      toast({
+        title: 'تم إرسال الرسالة!',
+        description: 'شكرًا لتواصلك معنا. سنرد عليك في أقرب وقت ممكن.',
+      });
+      form.reset();
+    } else {
       toast({
         variant: 'destructive',
         title: 'حدث خطأ',
-        description: 'لم نتمكن من إرسال رسالتك. يرجى المحاولة مرة أخرى.',
+        description: result.error || 'لم نتمكن من إرسال رسالتك. يرجى المحاولة مرة أخرى.',
       });
-    } finally {
-      setIsSubmitting(false);
     }
+    
+    setIsSubmitting(false);
   }
 
   return (
