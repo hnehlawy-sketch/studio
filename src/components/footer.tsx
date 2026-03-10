@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { AmanLogo } from './icons';
 import { Github, Linkedin, Twitter, Facebook, Instagram } from 'lucide-react';
@@ -20,8 +21,9 @@ export function Footer() {
             <ul className="space-y-2">
               <li><Link href="/" className="text-muted-foreground hover:text-foreground transition-colors">الرئيسية</Link></li>
               <li><Link href="/about" className="text-muted-foreground hover:text-foreground transition-colors">من نحن</Link></li>
-              <li><Link href="/#solutions" className="text-muted-foreground hover:text-foreground transition-colors">الحلول التقنية</Link></li>
               <li><Link href="/contact" className="text-muted-foreground hover:text-foreground transition-colors">تواصل معنا</Link></li>
+              <li><Link href="/terms" className="text-muted-foreground hover:text-foreground transition-colors">شروط الاستخدام</Link></li>
+              <li><Link href="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">سياسة الخصوصية</Link></li>
             </ul>
           </div>
           <div>
@@ -49,3 +51,4 @@ export function Footer() {
     </footer>
   );
 }
+
